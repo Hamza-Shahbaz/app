@@ -127,32 +127,32 @@ const Canvas = ({
     setZoomState({ start: 0, end: 100 });
   };
 
-  if (!selectedTemplate) {
-    return (
-      <div className="h-full flex flex-col items-center justify-center bg-gray-900 rounded-lg border border-gray-700">
-        <FileText className="h-16 w-16 text-gray-600 mb-4" />
-        <h2 className="text-xl font-semibold text-gray-300 mb-2">Select a Template to Begin</h2>
-        <p className="text-sm text-gray-500 mb-4">Choose a template from the drawer to start analyzing trends</p>
-        <Button
-          data-testid="open-templates-cta-btn"
-          onClick={onOpenTemplates}
-          className="bg-indigo-600 hover:bg-indigo-700 text-white"
-        >
-          Open Templates
-        </Button>
-      </div>
-    );
-  }
-
   if (selectedParams.length === 0) {
     return (
       <div className="h-full flex flex-col items-center justify-center bg-gray-900 rounded-lg border border-gray-700">
         <div className="text-center px-8">
-          <div className="h-16 w-16 rounded-full bg-indigo-600/20 flex items-center justify-center mx-auto mb-4">
-            <span className="text-3xl">📊</span>
-          </div>
-          <h2 className="text-xl font-semibold text-gray-300 mb-2">Select Parameters</h2>
-          <p className="text-sm text-gray-500">Choose up to 5 parameters from the right panel to visualize data</p>
+          {!selectedTemplate ? (
+            <>
+              <FileText className="h-16 w-16 text-gray-600 mb-4 mx-auto" />
+              <h2 className="text-xl font-semibold text-gray-300 mb-2">Select a Template to Begin</h2>
+              <p className="text-sm text-gray-500 mb-4">Choose a template from the drawer to start analyzing trends</p>
+              <Button
+                data-testid="open-templates-cta-btn"
+                onClick={onOpenTemplates}
+                className="bg-indigo-600 hover:bg-indigo-700 text-white"
+              >
+                Open Templates
+              </Button>
+            </>
+          ) : (
+            <>
+              <div className="h-16 w-16 rounded-full bg-indigo-600/20 flex items-center justify-center mx-auto mb-4">
+                <span className="text-3xl">📊</span>
+              </div>
+              <h2 className="text-xl font-semibold text-gray-300 mb-2">Select Parameters</h2>
+              <p className="text-sm text-gray-500">Choose up to 5 parameters from the right panel to visualize data</p>
+            </>
+          )}
         </div>
       </div>
     );
